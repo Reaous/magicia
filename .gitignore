@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.translation
+
+# Exported builds (keep these out of Git, upload to itch.io instead)
+/export/
+/builds/
+*.zip
+*.exe
+*.pck
