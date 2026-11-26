@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://rn41k43076wy"]
+
+[ext_resource type="PackedScene" uid="uid://dxwwylg5k46oy" path="res://3d models/low_poly_wizard.glb" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b3g3t5y5m4w5j" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bn0o6"]
+height = 1.505
+radius = 1.0
+
+[node name="player" type="CharacterBody3D" unique_id=265451572]
+script = ExtResource("1_onrkg")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1767792009]
+
+[node name="Sketchfab_Scene" parent="Pivot" unique_id=1913623096 instance=ExtResource("1_4flbx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=548236240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7525, 0)
+shape = SubResource("CylinderShape3D_bn0o6")

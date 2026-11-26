@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cls267u8wr2qx"]
 
+[ext_resource type="PackedScene" uid="uid://rn41k43076wy" path="res://player.tscn" id="1_ig7tw"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_bn0o6"]
 custom_solver_bias = 0.136
 size = Vector3(60, 2, 60)
@@ -20,8 +22,20 @@ shadow_bias = 0.0
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1392011204]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2098562313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_bn0o6")
 debug_color = Color(0.44649017, 0.58974856, 0.2792622, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=836842463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_1thg2")
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=1917416437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
+
+[node name="player" parent="." unique_id=265451572 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, -2)
+
+[node name="Camera3D" type="Camera3D" parent="player" unique_id=1021471332]
+transform = Transform3D(-0.9496986, -0.10582366, 0.29474375, 1.9537428e-08, 0.9411762, 0.33791628, -0.31316534, 0.32091865, -0.8938337, 0.56803226, 2.0801544, -2.1966095)
+fov = 53.521545
