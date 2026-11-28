@@ -7,13 +7,32 @@
 height = 1.505
 radius = 1.0
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_bn0o6"]
+top_radius = 0.08544922
+bottom_radius = 0.08544922
+height = 2.23555
+
 [node name="player" type="CharacterBody3D" unique_id=265451572]
 script = ExtResource("1_onrkg")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1767792009]
+visible = false
 
 [node name="Sketchfab_Scene" parent="Pivot" unique_id=1913623096 instance=ExtResource("1_4flbx")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=548236240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7525, 0)
 shape = SubResource("CylinderShape3D_bn0o6")
+
+[node name="head" type="Node3D" parent="." unique_id=633674511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3188069, 0.018877745)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=781668975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044133186, 0.037122257)
+keep_aspect = 0
+fov = 111.83052
+size = 5.245901
+
+[node name="wand" type="MeshInstance3D" parent="." unique_id=1142147316]
+transform = Transform3D(0.5, 0, 0, 0, 0.4954916, -0.066993095, 0, 0.066993095, 0.4954916, 0.59549856, 0.8920773, -0.60941124)
+mesh = SubResource("CylinderMesh_bn0o6")
