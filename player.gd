@@ -8,6 +8,10 @@ const walkspeed =14
 var target_velocity = Vector3.ZERO
 const sensitivity = 0.003
 
+#fov shit (mortal sin style yeahhhhhhhh ;D)
+const base_fov = 75.6
+const fov_change = 1.5
+
 @export var jumpspeed : float = 20
 @onready var head =$head
 @onready var camera =$head/Camera3D
@@ -62,3 +66,8 @@ func _physics_process(delta):
 		
 	velocity = target_velocity
 	move_and_slide()
+	
+	#fov thingies 
+	var velocity_clamp = clamp(velocity.length(),0.5, sprintspeed*2)
+	var target_fov = base_fov +fov_change*velocity_clamp
+	camera.fov =lerp(camera.fov,target_fov,delta*8)
