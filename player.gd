@@ -1,15 +1,22 @@
 extends CharacterBody3D
-@export var speed = 14 
 
+
+var speed 
+const sprintspeed = 30
+const walkspeed =14
 @export var fall_acceleration = 75
 var target_velocity = Vector3.ZERO
 const sensitivity = 0.003
 
+@export var jumpspeed : float = 20
 @onready var head =$head
 @onready var camera =$head/Camera3D
 
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -22,6 +29,13 @@ func _unhandled_input(event):
 func _physics_process(delta):
 	var direction = Vector3.ZERO
 	
+	#playerspeedshi
+	if Input.is_action_pressed ("sprint"):
+		speed = sprintspeed
+	else :
+		speed =walkspeed
+
+	
 	if Input.is_action_pressed("move_right"):
 		direction.x +=1 
 	if Input.is_action_pressed("move_left"):
@@ -30,6 +44,7 @@ func _physics_process(delta):
 		direction.z += 1
 	if Input.is_action_pressed("move_forward"):
 		direction.z -= 1
+
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
 	
@@ -38,10 +53,12 @@ func _physics_process(delta):
 	target_velocity.x = move_dir.x*speed
 	target_velocity.z = move_dir.z*speed
 	
-	if not is_on_floor():
-		target_velocity.y= target_velocity.y - (fall_acceleration*delta)
+	if is_on_floor():
+		target_velocity.y = 0
+		if Input.is_action_pressed("jump"):
+			target_velocity.y = jumpspeed
 	else :
-		target_velocity.y=0
+		target_velocity.y -=fall_acceleration*delta
 		
 	velocity = target_velocity
 	move_and_slide()

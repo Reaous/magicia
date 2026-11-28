@@ -12,7 +12,7 @@ size = Vector3(60, 2, 60)
 [node name="Main" type="Node" unique_id=584349429]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1033050636]
-transform = Transform3D(1, 0, 0, 0, 0.48022336, 0.87714624, 0, -0.87714624, 0.48022336, -23, 17, 38)
+transform = Transform3D(1, 0, 0, 0, 0.48022336, 0.87714624, 0, -0.87714624, 0.48022336, 10.355534, 46.81947, 7.3312874)
 light_energy = 1.259
 light_indirect_energy = 4.146
 light_volumetric_fog_energy = 0.0
@@ -32,3 +32,8 @@ mesh = SubResource("BoxMesh_1thg2")
 
 [node name="player" parent="." unique_id=265451572 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, -2)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1938290878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0460205, 4.2460003, 5.897174)
+use_collision = true
+size = Vector3(5.092041, 4.6151733, 1)
