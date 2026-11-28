@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dxwwylg5k46oy" path="res://3d models/low_poly_wizard.glb" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://b3g3t5y5m4w5j" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://b0rdbla47b4qm" path="res://wand.gd" id="3_i3pqv"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bn0o6"]
 height = 1.505
@@ -11,6 +12,73 @@ radius = 1.0
 top_radius = 0.08544922
 bottom_radius = 0.08544922
 height = 2.23555
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.59549856, 0.8920773, -0.60941124)]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "prepare"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.8, 1.3666667),
+"transitions": PackedFloat32Array(0.116629206, 0.116629206, 1),
+"update": 0,
+"values": [Vector3(0.59549856, 0.8920773, -0.60941124), Vector3(0.58, 1.077, -1.749), Vector3(0.58, 1.077, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3.0333822, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "spin"
+length = 1.6333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.5666667),
+"transitions": PackedFloat32Array(1, 1.464086, 1.464086),
+"update": 0,
+"values": [Vector3(3.0333822, 2.274164, 0), Vector3(3.0333822, -4.550073, 0), Vector3(3.0333822, 4.537856, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"RESET": SubResource("Animation_onrkg"),
+&"prepare": SubResource("Animation_i3pqv"),
+&"spin": SubResource("Animation_hqtel")
+}
 
 [node name="player" type="CharacterBody3D" unique_id=265451572]
 script = ExtResource("1_onrkg")
@@ -34,5 +102,12 @@ fov = 111.83052
 size = 5.245901
 
 [node name="wand" type="MeshInstance3D" parent="." unique_id=1142147316]
-transform = Transform3D(0.5, 0, 0, 0, 0.4954916, -0.066993095, 0, 0.066993095, 0.4954916, 0.59549856, 0.8920773, -0.60941124)
+transform = Transform3D(-0.32339486, 0.041183867, -0.37910375, 0, -0.4970754, -0.05399971, -0.3813342, -0.034926455, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
 mesh = SubResource("CylinderMesh_bn0o6")
+script = ExtResource("3_i3pqv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="wand" unique_id=1876406630]
+libraries/ = SubResource("AnimationLibrary_sweqy")
+
+[node name="RayCast3D" type="RayCast3D" parent="wand" unique_id=1668537687]
+transform = Transform3D(1, 3.7252903e-09, -2.9802322e-08, 7.450581e-09, 1, 1.8626451e-08, 0, 1.4901161e-08, 1, 0.051445365, -0.86716866, -0.033185482)

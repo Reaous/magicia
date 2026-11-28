@@ -9,12 +9,20 @@ var target_velocity = Vector3.ZERO
 const sensitivity = 0.003
 
 #fov shit (mortal sin style yeahhhhhhhh ;D)
-const base_fov = 75.6
+const base_fov = 100
 const fov_change = 1.5
 
 @export var jumpspeed : float = 20
+
 @onready var head =$head
 @onready var camera =$head/Camera3D
+
+
+@onready var wandanim = $wand/AnimationPlayer
+@onready var wand =$wand/RayCast3D
+var manablast = load("res://manablast.tscn")
+var individual
+
 
 
 func _ready():
@@ -68,6 +76,22 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	#fov thingies 
-	var velocity_clamp = clamp(velocity.length(),0.5, sprintspeed*2)
-	var target_fov = base_fov +fov_change*velocity_clamp
+	var velocity_clamp = clamp(velocity.length(),0.5, sprintspeed*1)
+	var target_fov = base_fov +fov_change*velocity_clamp*0.5
 	camera.fov =lerp(camera.fov,target_fov,delta*8)
+	
+	#ooo animation swish pwish
+	if Input.is_action_pressed("prepare"):
+		if !wandanim.is_playing():
+			wandanim.play("prepare")
+			wandanim.queue("spin")
+			
+		if Input.is_action_just_pressed("shoot") and wandanim.current_animation =="spin":
+			individual=manablast.instantiate()
+			individual.position = wand.global_position
+			individual.transform.basis =camera.global_transform.basis
+			get_parent().add_child(individual)
+	if Input.is_action_just_released("prepare"):
+		wandanim.stop()
+		
+	
