@@ -8,7 +8,20 @@
 height = 1.505
 radius = 1.0
 
+[sub_resource type="Gradient" id="Gradient_i3pqv"]
+offsets = PackedFloat32Array(0.06965944, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tjsuq"]
+gradient = SubResource("Gradient_i3pqv")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0.8447099, 0.9607509)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fl20"]
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_tjsuq")
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_bn0o6"]
+material = SubResource("StandardMaterial3D_1fl20")
 top_radius = 0.08544922
 bottom_radius = 0.08544922
 height = 2.23555
@@ -102,7 +115,7 @@ fov = 111.83052
 size = 5.245901
 
 [node name="wand" type="MeshInstance3D" parent="." unique_id=1142147316]
-transform = Transform3D(-0.32339486, 0.041183867, -0.37910375, 0, -0.4970754, -0.05399971, -0.3813342, -0.034926455, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
+transform = Transform3D(-0.32339486, 0.041183863, -0.37910375, -2.4094795e-09, -0.4970754, -0.053999715, -0.3813342, -0.034926455, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
 mesh = SubResource("CylinderMesh_bn0o6")
 script = ExtResource("3_i3pqv")
 

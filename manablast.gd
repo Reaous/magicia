@@ -8,6 +8,9 @@ func _ready() -> void:
 @onready var ray = $RayCast3D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-		position += transform.basis * Vector3(0,0,-speed)* delta
-	
+func _process(delta:float) -> void:
+	position += transform.basis * Vector3(0,0,-speed)* delta
+	if ray.is_colliding():
+		mesh.visible=false
+		await get_tree().create_timer(1).timeout
+		queue_free()
