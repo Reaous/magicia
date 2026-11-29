@@ -11,13 +11,19 @@ func _ready() -> void:
 @onready var mesh= $MeshInstance3D
 @onready var ray = $RayCast3D
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta:float) -> void:
 	if has_hit:
 		return
 	position += transform.basis * Vector3(0,0,-speed)* delta
 	if ray.is_colliding():
+		var raycollidingthing = ray.get_collider()
+		if raycollidingthing.is_in_group("target"):
+			print("ouch")
+			raycollidingthing.hited()
 		has_hit=true
 		mesh.visible=false
 		await get_tree().create_timer(1).timeout
 		queue_free()
+		

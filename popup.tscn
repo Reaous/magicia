@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cwfkismuumh2m"]
 
 [ext_resource type="Script" uid="uid://c3ueldf3eiph5" path="res://pop_up.gd" id="1_0fd7b"]
+[ext_resource type="Script" uid="uid://b0muf7k1aaxq6" path="res://static_body_3d.gd" id="2_2eskn"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_kek77"]
+[sub_resource type="BoxMesh" id="BoxMesh_2eskn"]
+size = Vector3(1, 0.9375, 0.0625)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_unkua"]
 data = PackedVector3Array(0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0)
@@ -20,6 +22,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_87bur"]
+resource_name = "popdown"
+length = 1.3666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.1333333),
+"transitions": PackedFloat32Array(0.31864062, 0.21763813, 0.3298774),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.8308504, 0, 0), Vector3(1.3351768, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_6nc67"]
@@ -41,20 +59,24 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_87bur"]
 _data = {
 &"RESET": SubResource("Animation_2eskn"),
+&"popdown": SubResource("Animation_87bur"),
 &"popup": SubResource("Animation_6nc67")
 }
 
 [node name="Node3D" type="Node3D" unique_id=1195289946]
 script = ExtResource("1_0fd7b")
 
-[node name="pop up" type="MeshInstance3D" parent="." unique_id=768882305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08416045, 0.96255225, 0)
-mesh = SubResource("PlaneMesh_kek77")
+[node name="pop up" type="MeshInstance3D" parent="." unique_id=768882305 groups=["target"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08416045, 0.99380225, 0.46875)
+mesh = SubResource("BoxMesh_2eskn")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="pop up" unique_id=13763641]
+[node name="StaticBody3D" type="StaticBody3D" parent="pop up" unique_id=13763641 groups=["target"]]
+script = ExtResource("2_2eskn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="pop up/StaticBody3D" unique_id=1938163015]
 shape = SubResource("ConcavePolygonShape3D_unkua")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="pop up" unique_id=447105819]
 libraries/ = SubResource("AnimationLibrary_87bur")
+
+[connection signal="hit" from="pop up/StaticBody3D" to="." method="_on_static_body_3d_hit"]

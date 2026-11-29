@@ -4,7 +4,6 @@ var inside: bool = false
 @onready var popupslist : Node3D =$"popup list"
 
 func _on_body_entered (body:Node3D) -> void :
-	print("SOMETHING ENTERED: ", body.name, " | groups: ", body.get_groups())
 	if inside or not body.is_in_group("player"):
 		return
 	inside = true
