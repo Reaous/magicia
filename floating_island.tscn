@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bql8k027v2rt5"]
+
+[ext_resource type="PackedScene" uid="uid://6kit55bvdmsa" path="res://3d models/background/FloatingIsland.glb" id="1_kndjl"]
+
+[node name="FloatingIsland" unique_id=705383486 instance=ExtResource("1_kndjl")]
+
+[node name="Small" parent="." index="6" unique_id=122558144]
+transform = Transform3D(0.3331256, 0, 0, 0, 0.3331256, 0, 0, 0, 0.3331256, 71.98465, 10.712263, -21.299526)
+
+[node name="Island2Hole" parent="." index="8" unique_id=525341665]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 141.22543, 68.83711, -89.74364)

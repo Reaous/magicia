@@ -23,6 +23,7 @@ const fov_change = 1.5
 var manablast = load("res://manablast.tscn")
 var individual
 
+##audio phiwwsh swish 
 
 
 func _ready():
@@ -34,7 +35,7 @@ func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x *sensitivity)
 		head.rotate_x(-event.relative.y *sensitivity)
-		head.rotation.x = clamp(head.rotation.x,deg_to_rad(-10),deg_to_rad(40))
+		head.rotation.x = clamp(head.rotation.x,deg_to_rad(-30),deg_to_rad(40))
 		
 		
 

@@ -111,11 +111,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3188069, 0.018877745)
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=781668975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044133186, 0.037122257)
 keep_aspect = 0
+doppler_tracking = 1
 fov = 111.83052
 size = 5.245901
 
 [node name="wand" type="MeshInstance3D" parent="." unique_id=1142147316]
-transform = Transform3D(-0.32339486, 0.041183863, -0.37910375, -2.4094795e-09, -0.4970754, -0.053999715, -0.3813342, -0.034926455, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
+transform = Transform3D(-0.32339486, 0.041183833, -0.37910375, 4.3455717e-08, -0.49707538, -0.05399971, -0.3813342, -0.034926485, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
 mesh = SubResource("CylinderMesh_bn0o6")
 script = ExtResource("3_i3pqv")
 

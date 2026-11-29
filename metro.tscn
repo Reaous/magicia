@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://decdmkuhfu237"]
+
+[ext_resource type="PackedScene" uid="uid://cqxq5ed2a7fqp" path="res://3d models/background/metro/Metro.glb" id="1_73d30"]
+
+[node name="Metro" unique_id=1289217853 instance=ExtResource("1_73d30")]
+
+[node name="St_01" parent="." index="0" unique_id=785504326]
+transform = Transform3D(0, 0, -0.75644124, 0, 0.75644124, 0, -0.75644124, 0, 0, 11.977665, 3.7143228, 0.9505167)
+
+[node name="St_02" parent="." index="64" unique_id=605788543]
+transform = Transform3D(0, 0, -0.75644124, 0, 0.75644124, 0, -0.75644124, 0, 0, 11.977665, 3.7143228, 13.053856)
