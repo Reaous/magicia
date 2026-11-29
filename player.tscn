@@ -93,7 +93,7 @@ _data = {
 &"spin": SubResource("Animation_hqtel")
 }
 
-[node name="player" type="CharacterBody3D" unique_id=265451572]
+[node name="player" type="CharacterBody3D" unique_id=265451572 groups=["player"]]
 script = ExtResource("1_onrkg")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1767792009]
@@ -116,7 +116,7 @@ fov = 111.83052
 size = 5.245901
 
 [node name="wand" type="MeshInstance3D" parent="." unique_id=1142147316]
-transform = Transform3D(-0.32339486, 0.041183833, -0.37910375, 4.3455717e-08, -0.49707538, -0.05399971, -0.3813342, -0.034926485, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
+transform = Transform3D(-0.32339486, 0.04118381, -0.37910375, 7.5056306e-08, -0.49707535, -0.05399971, -0.3813342, -0.034926508, 0.3215033, 0.59549856, 0.8920773, -0.60941124)
 mesh = SubResource("CylinderMesh_bn0o6")
 script = ExtResource("3_i3pqv")
 

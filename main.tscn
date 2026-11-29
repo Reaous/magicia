@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://c6kwgu4tpjtdb" path="res://3d models/background/FloatingIsland_IslandTextures_n.png" id="6_5vw27"]
 [ext_resource type="Texture2D" uid="uid://dqqm1w6pcfki0" path="res://3d models/background/FloatingIsland_Vines_Albedo.png" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://b67eyl4h5vme6" path="res://skybox/Sunset_Orange.png" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://de1ms1rr6bfgo" path="res://area_3d.gd" id="9_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cwfkismuumh2m" path="res://popup.tscn" id="9_kek77"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bn0o6"]
 custom_solver_bias = 0.136
@@ -256,6 +258,9 @@ sky_material = SubResource("PanoramaSkyMaterial_w1mt8")
 background_mode = 2
 sky = SubResource("Sky_hybqs")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jwkm"]
+size = Vector3(2.0203857, 1, 9.305206)
+
 [node name="Main" type="Node" unique_id=584349429]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1033050636]
@@ -279,7 +284,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_1thg2")
 
 [node name="player" parent="." unique_id=265451572 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -3.3462105, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4871826, -3.3462105, 18.626007)
 
 [node name="vending_machine_12" parent="." unique_id=151055711 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -3.1920257, 1.6087043, 8.458468)
@@ -303,6 +308,7 @@ mesh = SubResource("ArrayMesh_kek77")
 [node name="StaticBody3D" type="StaticBody3D" parent="Islandfinal" unique_id=1232150269]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Islandfinal/StaticBody3D" unique_id=322452577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.007575989, 0.0005493164)
 shape = SubResource("ConcavePolygonShape3D_4c57u")
 
 [node name="hang" type="Node3D" parent="." unique_id=627310548]
@@ -330,5 +336,27 @@ mesh = SubResource("ArrayMesh_w48qg")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1301065565]
 environment = SubResource("Environment_bn0o6")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=691938285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.402413, -42.25714)
+script = ExtResource("9_4c57u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1029398094]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 6.5329742, 3.4032004, 6.2134705)
+shape = SubResource("BoxShape3D_7jwkm")
+
+[node name="popup list" type="Node3D" parent="Area3D" unique_id=1903761769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.402413, 42.25714)
+
+[node name="Node3D" parent="Area3D/popup list" unique_id=1195289946 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.361572, -4.589279, 0)
+
+[node name="Node3D2" parent="Area3D/popup list" unique_id=73511527 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.821686, 4.1013184)
+
+[node name="Node3D3" parent="Area3D/popup list" unique_id=1881002911 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9081116, -52.470703)
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 
 [editable path="vending_machine_12"]

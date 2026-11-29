@@ -96,3 +96,6 @@ func _physics_process(delta):
 		wandanim.stop()
 		
 	
+
+
+	pass # Replace with function body.
