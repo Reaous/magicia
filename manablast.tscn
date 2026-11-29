@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ddijnodo1tvjt" path="res://manablast.gd" id="1_1wuk3"]
 [ext_resource type="AudioStream" uid="uid://dff77xiifheq0" path="res://audios/floraphonic-fireball-whoosh-1-179125.mp3" id="2_53r6e"]
+[ext_resource type="AudioStream" uid="uid://brnrtoh4avwfl" path="res://audios/impact.mp3" id="3_edmqw"]
+[ext_resource type="AudioStream" uid="uid://bp6sdl0lva56e" path="res://audios/win.mp3" id="4_ub2p4"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_bn0o6"]
 
@@ -27,5 +29,19 @@ stream = ExtResource("2_53r6e")
 attenuation_model = 1
 max_db = -3.776
 autoplay = true
+max_distance = 21.33
 max_polyphony = 3
 doppler_tracking = 1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=60542632]
+stream = ExtResource("3_edmqw")
+emission_angle_enabled = true
+doppler_tracking = 1
+
+[node name="winimpact" type="AudioStreamPlayer3D" parent="." unique_id=1215883047]
+stream = ExtResource("4_ub2p4")
+volume_db = -1.667
+unit_size = 6.36
+max_db = 0.56
+pitch_scale = 0.76
+emission_angle_enabled = true

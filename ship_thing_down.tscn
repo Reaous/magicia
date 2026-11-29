@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cjnuwcckwwah0"]
+
+[ext_resource type="PackedScene" uid="uid://c2ar1rbfm15se" path="res://ship_thing.tscn" id="1_wbi3g"]
+[ext_resource type="Script" uid="uid://btagshs3c37fs" path="res://ship_thing_down.gd" id="2_fn8nx"]
+
+[node name="ship_thing" unique_id=593739892 instance=ExtResource("1_wbi3g")]
+script = ExtResource("2_fn8nx")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=1185607628]
+visible = false
+
+[node name="Label3D" parent="." index="1" unique_id=1989321172]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 2.6294065, -3.3587828, -53.838432)
+text = "Press E to place it down :D"
+
+[node name="CollisionShape3D" parent="Area3Dship" parent_id_path=PackedInt32Array(1499703396) index="0" unique_id=1475204947]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.44810486, 0.34849548, 1.5667458)

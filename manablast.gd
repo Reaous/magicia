@@ -10,6 +10,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 @onready var mesh= $MeshInstance3D
 @onready var ray = $RayCast3D
+@onready var impactsound = $AudioStreamPlayer3D
+@onready var winimpactsound =$winimpact
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,8 +23,12 @@ func _process(delta:float) -> void:
 		var raycollidingthing = ray.get_collider()
 		print(raycollidingthing.name)
 		if raycollidingthing.is_in_group("target"):
+			winimpactsound.play()
 			print("ouch")
 			raycollidingthing.hited()
+		else:
+			impactsound.play()
+
 		has_hit=true
 		mesh.visible=false
 		await get_tree().create_timer(1).timeout
