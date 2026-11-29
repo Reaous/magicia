@@ -4,7 +4,7 @@ extends CharacterBody3D
 var speed 
 const sprintspeed = 30
 const walkspeed =14
-@export var fall_acceleration = 75
+@export var fall_acceleration = 45
 var target_velocity = Vector3.ZERO
 const sensitivity = 0.003
 

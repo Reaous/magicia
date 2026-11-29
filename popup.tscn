@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://c3ueldf3eiph5" path="res://pop_up.gd" id="1_0fd7b"]
 [ext_resource type="Script" uid="uid://b0muf7k1aaxq6" path="res://static_body_3d.gd" id="2_2eskn"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_2eskn"]
-size = Vector3(1, 0.9375, 0.0625)
+[sub_resource type="BoxMesh" id="BoxMesh_6nc67"]
+size = Vector3(1.7967529, 2.368164, 0.1694336)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_unkua"]
-data = PackedVector3Array(0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0)
+[sub_resource type="BoxShape3D" id="BoxShape3D_2eskn"]
+size = Vector3(2.5499268, 2.7336884, 0.48239136)
 
 [sub_resource type="Animation" id="Animation_2eskn"]
 length = 0.001
@@ -64,17 +64,19 @@ _data = {
 }
 
 [node name="Node3D" type="Node3D" unique_id=1195289946]
+transform = Transform3D(1, 0, 0, 0, 0.1865369, -0.982448, 0, 0.982448, 0.1865369, 0, 0, 0)
 script = ExtResource("1_0fd7b")
 
 [node name="pop up" type="MeshInstance3D" parent="." unique_id=768882305 groups=["target"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08416045, 0.99380225, 0.46875)
-mesh = SubResource("BoxMesh_2eskn")
+transform = Transform3D(1, 0, 0, 0, 0.9999962, 0, 0, 0, 0.9999962, 0.4825369, 1.5173521, -0.13649315)
+mesh = SubResource("BoxMesh_6nc67")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="pop up" unique_id=13763641 groups=["target"]]
 script = ExtResource("2_2eskn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="pop up/StaticBody3D" unique_id=1938163015]
-shape = SubResource("ConcavePolygonShape3D_unkua")
+transform = Transform3D(1, 0, 0, 0, 1.000033, 1.0803342e-07, 0, -1.0803342e-07, 1.000033, 0.18463135, -0.112372845, -0.03974724)
+shape = SubResource("BoxShape3D_2eskn")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="pop up" unique_id=447105819]
 libraries/ = SubResource("AnimationLibrary_87bur")

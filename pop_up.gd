@@ -6,7 +6,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func popup() -> void:
-	popupthinganim.play_backwards("popup")
+	popupthinganim.play("popup")
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -15,4 +15,4 @@ func _process(delta: float) -> void:
 
 
 func _on_static_body_3d_hit() -> void:
-	popupthinganim.play("popup")
+	popupthinganim.play_backwards("popup")

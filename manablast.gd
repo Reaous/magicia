@@ -19,6 +19,7 @@ func _process(delta:float) -> void:
 	position += transform.basis * Vector3(0,0,-speed)* delta
 	if ray.is_colliding():
 		var raycollidingthing = ray.get_collider()
+		print(raycollidingthing.name)
 		if raycollidingthing.is_in_group("target"):
 			print("ouch")
 			raycollidingthing.hited()
