@@ -20,6 +20,7 @@ const fov_change = 1.5
 
 @onready var wandanim = $wand/AnimationPlayer
 @onready var wand =$wand/RayCast3D
+@onready var buildup = $AudioStreamPlayer3D2
 var manablast = load("res://manablast.tscn")
 var individual
 
@@ -86,6 +87,8 @@ func _physics_process(delta):
 		if !wandanim.is_playing():
 			wandanim.play("prepare")
 			wandanim.queue("spin")
+		if  not buildup.playing and wandanim.current_animation =="spin":
+			buildup.play()
 			
 		if Input.is_action_just_pressed("shoot") and wandanim.current_animation =="spin":
 			individual=manablast.instantiate()
@@ -93,6 +96,7 @@ func _physics_process(delta):
 			individual.transform.basis =camera.global_transform.basis
 			get_parent().add_child(individual)
 	if Input.is_action_just_released("prepare"):
+		buildup.stop()
 		wandanim.stop()
 		
 	

@@ -2,15 +2,20 @@
 
 [ext_resource type="Script" uid="uid://c3ueldf3eiph5" path="res://pop_up.gd" id="1_0fd7b"]
 [ext_resource type="Script" uid="uid://b0muf7k1aaxq6" path="res://static_body_3d.gd" id="2_2eskn"]
+[ext_resource type="Texture2D" uid="uid://yrggg8wv4pi4" path="res://textures/cardboard_box_2.png" id="2_6nc67"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_6nc67"]
 size = Vector3(1.7967529, 2.368164, 0.1694336)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82xsv"]
+albedo_color = Color(1.8832343, 1.7581043, 1.693548, 1)
+albedo_texture = ExtResource("2_6nc67")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2eskn"]
 size = Vector3(2.5499268, 2.7336884, 0.48239136)
 
 [sub_resource type="Animation" id="Animation_2eskn"]
-length = 0.001
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -70,6 +75,7 @@ script = ExtResource("1_0fd7b")
 [node name="pop up" type="MeshInstance3D" parent="." unique_id=768882305 groups=["target"]]
 transform = Transform3D(1, 0, 0, 0, 0.9999962, 0, 0, 0, 0.9999962, 0.4825369, 1.5173521, -0.13649315)
 mesh = SubResource("BoxMesh_6nc67")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="pop up" unique_id=13763641 groups=["target"]]
 script = ExtResource("2_2eskn")
@@ -80,5 +86,10 @@ shape = SubResource("BoxShape3D_2eskn")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="pop up" unique_id=447105819]
 libraries/ = SubResource("AnimationLibrary_87bur")
+
+[node name="Label3D" type="Label3D" parent="pop up" unique_id=321830863]
+transform = Transform3D(2.7852094, -1.0961964, -0.20242012, -1.1104723, -2.680926, -0.7612767, 0.09727777, 0.7816987, -2.8947456, -0.4825369, -1.0918039, -2.1048045)
+text = "SHOOT HERE
+"
 
 [connection signal="hit" from="pop up/StaticBody3D" to="." method="_on_static_body_3d_hit"]

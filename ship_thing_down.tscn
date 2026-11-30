@@ -2,12 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://c2ar1rbfm15se" path="res://ship_thing.tscn" id="1_wbi3g"]
 [ext_resource type="Script" uid="uid://btagshs3c37fs" path="res://ship_thing_down.gd" id="2_fn8nx"]
+[ext_resource type="Texture2D" uid="uid://q2cdn7ce0o3x" path="res://3d models/background/FloatingIsland_IslandTextures.png" id="3_fn8nx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jwkm"]
+albedo_texture = ExtResource("3_fn8nx")
 
 [node name="ship_thing" unique_id=593739892 instance=ExtResource("1_wbi3g")]
 script = ExtResource("2_fn8nx")
 
 [node name="MeshInstance3D" parent="." index="0" unique_id=1185607628]
 visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_7jwkm")
 
 [node name="Label3D" parent="." index="1" unique_id=1989321172]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 2.6294065, 0.68977594, -53.838432)

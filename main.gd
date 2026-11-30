@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 func _on_textarea_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		$CanvasLayer2.start_dialogue()
-		textarea.monitoring = false
+		textarea.set_deferred("monitoring", false)
 
 
 func _on_deathfall_body_entered(body: Node3D) -> void:
