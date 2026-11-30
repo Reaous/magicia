@@ -40,8 +40,7 @@ doppler_tracking = 1
 
 [node name="winimpact" type="AudioStreamPlayer3D" parent="." unique_id=1215883047]
 stream = ExtResource("4_ub2p4")
-volume_db = -1.667
+volume_db = -22.5
 unit_size = 6.36
 max_db = 0.56
 pitch_scale = 0.76
-emission_angle_enabled = true

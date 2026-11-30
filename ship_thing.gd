@@ -7,7 +7,7 @@ extends Node3D
 
 @onready var playerinside :bool = false
 @onready var counttouch = 0
-
+@onready var audio = $AudioStreamPlayer3D
 signal inhand
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +19,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if (playerinside ==true) :
 		if Input.is_action_just_pressed("e"):
+			audio.play()
 			shiptext.visible = false
 			shipthing.visible = false
 			print("taken thing")

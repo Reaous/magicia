@@ -7,8 +7,9 @@ extends Node3D
 
 @onready var playerinside :bool = false
 @onready var counttouch = 0
-
 @onready var have_part:bool = false
+@onready var audio = $AudioStreamPlayer3D
+@onready var stairs =$"../Bridge/AnimationPlayer"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,11 +22,14 @@ func _process(delta: float) -> void:
 	if (playerinside ==true) :
 		if have_part == true:
 			if Input.is_action_just_pressed("e"):
+				audio.play()
 				shiptext.set_text("Press E to place the shipWheel down")
 				shiptext.visible = false
 				shipthing.visible = true
 				print("put thing")
 				counttouch += 1
+				await get_tree().create_timer(1.0).timeout
+				stairs.play("fly")
 		else :
 			shiptext.set_text("Go get the ship wheel from the island :D")
 			print ("hi")
